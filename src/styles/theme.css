@@ -1,0 +1,166 @@
+/* =========================================================
+   هوية وِرد: «ليلي أنيق» — أزرق ليلي مع ذهبي ناعم
+   الوضع الافتراضي ليلي (.app.dark)، والوضع البديل «ضوء القمر» (.app)
+   ========================================================= */
+
+/* ---------- ضوء القمر (فاتح) ---------- */
+.app{
+  --page:#F6F2E9; --surface:#FFFFFF; --surface-2:#FBF8F1;
+  --ink:#1B2440; --muted:#6B7591; --line:#E7E0D0;
+  --green:#1F2B4D; --green-dark:#141C33; --green-soft:rgba(31,43,77,.07);
+  --on-accent:#F3DDA2; --gold:#B8893A; --gold-soft:rgba(184,137,58,.12);
+  --input-bg:#FBF8F1;
+  --mushaf-bg:#FBF6EA; --mushaf-line:rgba(184,137,58,.28); --mushaf-ink:#22283A; --mushaf-meta:#8C7650; --mushaf-ornament:#C9A45C;
+  --hl-bg:#F2D58B; --hl-ink:#3D2E0E; --ayah-hover:rgba(184,137,58,.12); --ayah-active:rgba(184,137,58,.2);
+  --shadow:0 14px 40px rgba(27,36,64,.07);
+  --glow:none;
+  background:var(--page); color:var(--ink);
+}
+
+/* ---------- ليلي (افتراضي) ---------- */
+.app.dark{
+  --page:#0E1525; --surface:#18223A; --surface-2:#1E2945;
+  --ink:#EDE6D6; --muted:#9AA6BF; --line:#2A3654;
+  --green:#E3C27A; --green-dark:#0A101E; --green-soft:rgba(227,194,122,.11);
+  --on-accent:#17120A; --gold:#E3C27A; --gold-soft:rgba(227,194,122,.13);
+  --input-bg:#121B30;
+  --mushaf-bg:#131C31; --mushaf-line:rgba(227,194,122,.2); --mushaf-ink:#F1EADA; --mushaf-meta:#B9A57A; --mushaf-ornament:#E3C27A;
+  --hl-bg:#E3C27A; --hl-ink:#17120A; --ayah-hover:rgba(227,194,122,.08); --ayah-active:rgba(227,194,122,.15);
+  --shadow:0 18px 44px rgba(0,0,0,.35);
+  --glow:0 0 0 1px rgba(227,194,122,.08), 0 18px 44px rgba(0,0,0,.35);
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 62% 32%, rgba(227,194,122,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 6%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 26%, rgba(255,255,255,.35) 50%, transparent 51%),
+    radial-gradient(900px 420px at 85% -10%, rgba(64,92,160,.28), transparent 70%),
+    radial-gradient(700px 380px at 0% 0%, rgba(227,194,122,.07), transparent 70%),
+    var(--page);
+  background-attachment:fixed;
+}
+body:has(.app.dark){background:#0E1525}
+
+/* ---------- الشريط العلوي والشعار ---------- */
+.app .topbar{background:color-mix(in srgb,var(--page) 82%,transparent);border-bottom:1px solid var(--line)}
+.app .brand-mark{background:linear-gradient(145deg,#1E2945,#0E1525);border:1px solid rgba(227,194,122,.35);color:var(--gold);box-shadow:0 6px 18px rgba(14,21,37,.25)}
+.app .brand b{color:var(--ink);font-family:'Amiri',serif;font-size:26px;letter-spacing:.5px}
+.app .brand small{color:var(--muted)}
+.app .nav-link{color:var(--muted)}
+.app .nav-link:hover,.app .nav-link.active{background:var(--gold-soft);color:var(--gold)}
+.app .nav-badge{background:var(--gold);color:#17120A}
+.app .icon-btn{background:var(--surface);border-color:var(--line);color:var(--gold)}
+.app .avatar{background:var(--gold-soft);color:var(--gold);border:1px solid var(--mushaf-line)}
+
+/* ---------- الترحيب ---------- */
+.app .eyebrow,.app .section-kicker{color:var(--gold)}
+.app .welcome-row h1{color:var(--ink);font-family:'Amiri',serif;font-size:38px;font-weight:700}
+.app .welcome-row h1 span{background:linear-gradient(90deg,#B98A3E,#E3C27A 45%,#F6E3AE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app .welcome-row p{color:var(--muted)}
+.app .welcome-ornament{background:linear-gradient(160deg,#1E2945,#0E1525);border:1px solid rgba(227,194,122,.28);color:#F1DFAF;box-shadow:var(--shadow)}
+.app .ornament-circle{border-color:rgba(227,194,122,.35);background:rgba(227,194,122,.06)}
+
+/* ---------- البطاقات والإحصاءات ---------- */
+.app .card,.app .stat-card{background:var(--surface);border-color:var(--line);box-shadow:var(--glow),var(--shadow)}
+.app.dark .card,.app.dark .stat-card{background:linear-gradient(180deg,#1A2540,#162036)}
+.app .stat-card strong{color:var(--ink);font-family:'Amiri',serif;font-size:28px}
+.app .stat-icon.green,.app .side-icon,.app .done-icon{background:var(--gold-soft);color:var(--gold)}
+.app .stat-icon.gold,.app .gold-bg{background:rgba(214,152,98,.14);color:#D69862}
+.app .stat-icon.blue,.app .blue-bg{background:rgba(110,145,214,.14);color:#7FA0DE}
+.app .section-heading h2{font-family:'Amiri',serif;font-size:25px;font-weight:700}
+
+/* ---------- الحقول ---------- */
+.app .select-wrap select,.app .field-group input,.app .field-group>select,.app .settings-panel select,.app .settings-panel.always-visible select{background:var(--input-bg);border-color:var(--line);color:var(--ink)}
+.app .select-wrap svg{color:var(--gold)}
+.app .field-group label{color:var(--muted)}
+.app option{background:var(--surface);color:var(--ink)}
+.app .apply-range{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.app .auto-next-note{color:var(--gold);border-color:var(--line)}
+
+/* ---------- المشغل والأزرار ---------- */
+.app .sound-icon{background:var(--gold-soft);color:var(--gold)}
+.app .play-btn,.app .complete-btn,.app .review-open,.app .primary-button{background:linear-gradient(135deg,#F0D592,#D4AE62);color:#17120A;border-color:transparent;box-shadow:0 8px 22px rgba(212,174,98,.25)}
+.app:not(.dark) .play-btn,.app:not(.dark) .complete-btn,.app:not(.dark) .review-open,.app:not(.dark) .primary-button{background:linear-gradient(135deg,#243258,#141C33);color:#F3DDA2;box-shadow:0 8px 22px rgba(20,28,51,.22)}
+.app .play-btn:hover,.app .primary-button:hover,.app .complete-btn:hover,.app .review-open:hover{filter:brightness(1.07)}
+.app .complete-btn.is-done{background:var(--gold-soft);color:var(--gold);box-shadow:none}
+.app .control-btn{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.app .saved-btn{background:transparent;border-color:var(--line);color:var(--ink)}
+.app .saved-btn.is-saved{color:var(--gold);background:var(--gold-soft);border-color:var(--mushaf-line)}
+.app .round-indicator,.app .count-pill{background:var(--gold-soft);color:var(--gold)}
+.app .goal-track,.app .progress-track{background:var(--line)}
+.app .goal-track span,.app .progress-track span{background:linear-gradient(90deg,#B98A3E,#E3C27A,#F6E3AE)}
+.app .goal-number strong,.app .progress-ring strong{color:var(--gold);font-family:'Amiri',serif}
+.app .subtle-button,.app .text-button{background:var(--gold-soft);color:var(--gold)}
+.app .tip-quote{color:var(--gold)}
+.app .remove-btn{color:#E08A7E}
+
+/* ---------- المصحف ---------- */
+.app .mushaf-panel{background:var(--mushaf-bg);border:1px solid var(--mushaf-line);box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--mushaf-bg) 70%,transparent),inset 0 0 0 7px var(--mushaf-line)}
+.app .mushaf-panel:before,.app .mushaf-panel:after{color:var(--mushaf-ornament);content:'۞';opacity:.5}
+.app .mushaf-top,.app .mushaf-bottom{color:var(--mushaf-meta);border-color:var(--mushaf-line)}
+.app .bismillah{color:var(--gold)}
+.app .ayah-text{color:var(--mushaf-ink);scrollbar-color:var(--mushaf-line) transparent}
+.app .ayah:hover{background:var(--ayah-hover)}
+.app .active-ayah{background:var(--ayah-active);box-shadow:0 0 0 2px var(--ayah-hover)}
+.app .ayah-end,.app.dark .ayah-end{color:var(--gold)}
+.app .active-ayah .ayah-end{color:var(--gold);font-weight:700}
+.app .quran-word.active-word,.app.dark .quran-word.active-word{background:var(--hl-bg);color:var(--hl-ink);box-shadow:0 0 14px rgba(227,194,122,.35)}
+.app .word-timing-note,.app.dark .word-timing-note{color:var(--mushaf-meta)}
+.app .loading-state{color:var(--mushaf-meta)}
+.app .loader{border-color:var(--mushaf-line);border-top-color:var(--gold)}
+.app .error-state{color:#E08A7E}
+.app .error-state button{background:var(--gold-soft);color:var(--gold)}
+
+/* ---------- القوائم والتقدم ---------- */
+.app .review-item{border-color:var(--line);background:var(--surface-2)}
+.app .review-icon,.app .empty-icon{background:var(--gold-soft);color:var(--gold)}
+.app .progress-ring{background:conic-gradient(var(--gold) var(--progress),var(--line) 0)}
+.app .quick-list button{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+
+/* ---------- التذييل والإشعار ---------- */
+.app .footer-brand{color:var(--gold);font-family:'Amiri',serif;font-size:20px}
+.app .footer p{color:var(--ink)}
+.app .footer small{color:var(--muted)}
+.app .toast{background:#0A101E;color:#F1DFAF;border:1px solid rgba(227,194,122,.35)}
+.app ::selection{background:rgba(227,194,122,.35);color:inherit}
+.app button:focus-visible,.app input:focus-visible,.app select:focus-visible{outline-color:var(--gold)}
+
+@media(max-width:700px){.app .welcome-row h1{font-size:29px}.app .main-nav{background:var(--surface);border-color:var(--line)}}
+.app:not(.dark) .welcome-row h1 span{background-image:linear-gradient(90deg,#7E5A1E,#B8893A,#7E5A1E);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:700px){.app .mushaf-panel:before,.app .mushaf-panel:after{display:none}}
+
+/* ---------- التسميع ---------- */
+.tasmee-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tasmee-head b{display:block;font-family:'Amiri',serif;font-size:22px;color:var(--ink)}
+.tasmee-head small{color:var(--muted);font-size:12px}
+.tasmee-legend{display:flex;gap:8px;flex-wrap:wrap}
+.lg{font-size:11px;padding:4px 10px;border-radius:20px}
+.lg.ok,.tw.ok{color:#6FCF97}.lg.ok{background:rgba(111,207,151,.12)}
+.lg.missed,.tw.missed{color:#F08A7E}.lg.missed{background:rgba(240,138,126,.12)}
+.lg.hint,.tw.hint{color:#7FA0DE}.lg.hint{background:rgba(127,160,222,.13)}
+.app:not(.dark) .tw.ok,.app:not(.dark) .lg.ok{color:#1F8A52}
+.app:not(.dark) .tw.missed,.app:not(.dark) .lg.missed{color:#C0473A}
+.app:not(.dark) .tw.hint,.app:not(.dark) .lg.hint{color:#3B63B3}
+.tasmee-text{font-family:'Amiri',serif;font-size:27px;line-height:2.3;text-align:center;background:var(--mushaf-bg);border:1px solid var(--mushaf-line);border-radius:14px;padding:18px;color:var(--mushaf-ink);max-height:55vh;overflow-y:auto}
+.tw{transition:color .2s,background .2s;border-radius:6px;padding:0 2px}
+.tw.hidden{color:var(--muted);opacity:.45;letter-spacing:2px}
+.tw.current{background:var(--gold-soft);color:var(--gold);outline:1px dashed var(--mushaf-line)}
+.show-all .tw.hidden{opacity:.75;letter-spacing:0;color:var(--mushaf-ink)}
+.tw.missed{text-decoration:underline wavy;text-underline-offset:8px}
+.tasmee-live{min-height:28px;margin:14px 0 6px;text-align:center;color:var(--muted);font-size:13px}
+.tasmee-live b{color:var(--gold);font-family:'Amiri',serif;font-size:17px}
+.tasmee-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tasmee-controls .saved-btn{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);font-size:12px}
+.tasmee-warning{background:rgba(240,138,126,.1);border:1px solid rgba(240,138,126,.35);color:#F08A7E;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.tasmee-result{display:flex;align-items:center;gap:18px;justify-content:center;margin:16px 0;padding:14px;border-radius:14px;background:var(--gold-soft)}
+.tasmee-result h3{margin:0 0 4px;font-family:'Amiri',serif;font-size:22px;color:var(--ink)}
+.tasmee-result p{margin:0;color:var(--muted);font-size:13px}
+.score-ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--gold) var(--progress),var(--line) 0);display:grid;place-items:center;position:relative;flex-shrink:0}
+.score-ring:before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--surface)}
+.score-ring strong{position:relative;color:var(--gold);font-size:20px}
+.tasmee-note{display:flex;gap:6px;align-items:flex-start;justify-content:center;font-size:11px;color:var(--muted);text-align:center;line-height:1.8;margin:6px 0 0}
+.tasmee-range-note{font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0}
+.link-btn{border:0;background:none;color:var(--gold);text-decoration:underline;padding:0;font-size:inherit}
+.quran-actions{flex-wrap:wrap}
+.tasmee-cta{flex-basis:100%;justify-content:center;display:flex;align-items:center;gap:6px}
+@media(max-width:700px){.tasmee-text{font-size:22px;padding:12px}.tasmee-result{flex-direction:column;text-align:center}}

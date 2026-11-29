@@ -1,0 +1,5 @@
+node_modules
+dist
+_backup-v1.0
+.vercel
+*.log
