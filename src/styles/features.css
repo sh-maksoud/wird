@@ -530,3 +530,18 @@
   .pager-bar .pg-btn{flex:1;justify-content:center;min-width:0}
   .pg-now b{font-size:14px}
 }
+
+/* ===== شريط تنقل ثابت ظاهر دائمًا على الجوال (بدل زر ☰) ===== */
+@media(max-width:700px){
+  .app .topbar{height:auto}
+  .app .topbar-inner{flex-wrap:wrap;height:auto;padding:8px 12px 0;gap:6px 10px}
+  .app .mobile-toggle{display:none!important}
+  .app .main-nav,.app .main-nav.open{display:flex!important;position:static;order:3;flex-basis:100%;flex-direction:row;align-items:stretch;justify-content:space-between;gap:2px;padding:0 0 6px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow-x:auto;scrollbar-width:none}
+  .app .main-nav::-webkit-scrollbar{display:none}
+  .app .nav-link{flex:1 0 auto;flex-direction:column;justify-content:center;gap:3px;padding:6px 4px;min-width:52px;font-size:11px;border-radius:10px}
+  .app .nav-link svg{width:18px;height:18px}
+  .app .nav-link.active:after{bottom:1px}
+  .app .nav-badge{position:absolute;top:2px;left:6px;min-width:16px;height:16px;font-size:9px}
+  .app .brand-mark{width:36px;height:36px}
+  .app .brand b{font-size:20px}
+}

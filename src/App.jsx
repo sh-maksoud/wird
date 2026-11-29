@@ -529,7 +529,7 @@ export default function App() {
     resetSession()
     showToast('تمت إعادة التصفير. بداية جديدة موفقة 🌙')
   }
-  const switchTab = (tab) => { if (tab !== 'memorize') pausePlayback(); setActiveTab(tab); setMobileMenu(false) }
+  const switchTab = (tab) => { if (tab !== 'memorize') pausePlayback(); setActiveTab(tab); setMobileMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
 
   // وضع الاختبار: إخفاء الكلمات أو إظهار أول حرف منها، والكلمة الجارية تظهر كاملة.
   const maskWord = (word, isActive) => (hideMode === 'hide' && !isActive ? '⋯' : word)
