@@ -7,8 +7,9 @@ import './styles/player.css'
 import './styles/responsive.css'
 import './styles/theme.css'
 import './styles/features.css'
+import { Analytics } from "@vercel/analytics/next"
 
-createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>)
+createRoot(document.getElementById('root')).render(<React.StrictMode><App /><Analytics /></React.StrictMode>)
 
 // تفعيل العمل دون إنترنت بعد النشر فقط (لا يعمل أثناء التطوير).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
