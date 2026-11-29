@@ -130,6 +130,11 @@ export default function App() {
   const [activity, setActivity] = useLocalStorage('wird-activity', {})
   const [celebrateKey, setCelebrateKey] = useState(0)
   const [installEvt, setInstallEvt] = useState(null)
+  const [installHelp, setInstallHelp] = useState(false)
+  const [installSeen, setInstallSeen] = useLocalStorage('wird-install-seen', false)
+  const isStandalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true)
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && typeof document !== 'undefined' && 'ontouchend' in document)
   const [online, setOnline] = useState(() => typeof navigator === 'undefined' ? true : navigator.onLine)
   const [mobileMenu, setMobileMenu] = useState(false)
   const audioRef = useRef(null)
@@ -473,7 +478,12 @@ export default function App() {
     window.addEventListener('online', on); window.addEventListener('offline', off)
     return () => { window.removeEventListener('beforeinstallprompt', onPrompt); window.removeEventListener('online', on); window.removeEventListener('offline', off) }
   }, [])
-  const installApp = async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice } catch { /* ignore */ } setInstallEvt(null) }
+  // التثبيت: إن سمح المتصفح نثبّت مباشرة، وإلا نعرض خطوات التثبيت حسب الجهاز.
+  const installApp = async () => {
+    setInstallSeen(true)
+    if (installEvt) { installEvt.prompt(); try { const c = await installEvt.userChoice; if (c?.outcome === 'accepted') showToast('تم تثبيت وِرد على جهازك 🌙') } catch { /* ignore */ } setInstallEvt(null); return }
+    setInstallHelp(true)
+  }
 
   // سجل النشاط اليومي: الآيات الجديدة، المراجعات، التسميع، التمارين، الجلسات.
   const today = dayKey()
@@ -607,7 +617,7 @@ export default function App() {
           {tabs.map(t => <button key={t.id} className={activeTab === t.id ? 'nav-link active' : 'nav-link'} aria-current={activeTab === t.id ? 'page' : undefined} onClick={() => switchTab(t.id)}><t.icon size={17}/> {t.label}{t.badge > 0 && <span className="nav-badge">{fmt(t.badge)}</span>}</button>)}
         </nav>
         <div className="top-actions">
-          {installEvt && <button className="install-btn" onClick={installApp}><Download size={16}/> ثبّت التطبيق</button>}
+          {!isStandalone && <button className="install-btn" onClick={installApp} title="ثبّت وِرد على جهازك"><Download size={16}/> <span>ثبّت التطبيق</span></button>}
           {streak > 0 && <span className="streak-chip" title="أيام متتالية من المواظبة"><Flame size={15}/> {fmt(streak)}</span>}
           <button className="icon-btn" onClick={() => setDark(v => !v)} title="تغيير المظهر" aria-label={dark ? 'وضع ضوء القمر' : 'الوضع الليلي'}>{dark ? <Sun size={19}/> : <Moon size={19}/>}</button>
           <button className="icon-btn mobile-toggle" onClick={() => setMobileMenu(v => !v)} aria-label={mobileMenu ? 'إغلاق القائمة' : 'فتح القائمة'} aria-expanded={mobileMenu}>{mobileMenu ? <X/> : <Menu/>}</button>
@@ -725,5 +735,23 @@ export default function App() {
       <footer className="footer"><div className="footer-brand"><Logo size={22}/> وِرد</div><p>اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا.</p><small>النص القرآني والتفسير الميسر من خدمة AlQuran Cloud، والتلاوات وتوقيت الآيات من MP3Quran. تأكد دائمًا من مراجعة الحفظ على مصحف موثوق.</small></footer>
     </main>
     <div className={toast ? 'toast show' : 'toast'} role="status" aria-live="polite">{toast}</div>
+    {!isStandalone && !installSeen && !installHelp && <div className="install-card" role="dialog" aria-label="تثبيت التطبيق">
+      <Logo size={34}/>
+      <div><b>ثبّت وِرد على جوالك</b><small>يفتح كتطبيق من الشاشة الرئيسية، ويعمل حتى بدون إنترنت.</small></div>
+      <button className="primary-button" onClick={installApp}>ثبّت الآن</button>
+      <button className="install-close" onClick={() => setInstallSeen(true)} aria-label="ليس الآن">✕</button>
+    </div>}
+    {installHelp && <div className="install-modal" onClick={() => setInstallHelp(false)}>
+      <div className="install-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-label="خطوات التثبيت">
+        <button className="install-close" onClick={() => setInstallHelp(false)} aria-label="إغلاق">✕</button>
+        <Logo size={44}/>
+        <h3>ثبّت وِرد على جهازك</h3>
+        {isIOS ? <ol><li>افتح الموقع من متصفح <b>Safari</b>.</li><li>اضغط زر <b>المشاركة</b> (مربع يخرج منه سهم ⬆️) أسفل الشاشة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol>
+          : /Android/.test(ua) ? <ol><li>اضغط النقاط الثلاث <b>⋮</b> أعلى المتصفح.</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«تثبيت»</b>.</li></ol>
+          : <ol><li>في Chrome أو Edge: اضغط أيقونة التثبيت <b>⊕</b> في نهاية شريط العنوان.</li><li>أو من القائمة <b>⋮</b> اختر <b>«تثبيت وِرد»</b> أو «التطبيقات ← تثبيت هذا الموقع».</li></ol>}
+        <p>بعدها تظهر أيقونة الهلال الذهبي على الشاشة الرئيسية وتفتح وِرد كتطبيق.</p>
+        <button className="primary-button" onClick={() => setInstallHelp(false)}>تمام</button>
+      </div>
+    </div>}
   </div>
 }
