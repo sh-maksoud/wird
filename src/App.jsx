@@ -131,7 +131,6 @@ export default function App() {
   const [celebrateKey, setCelebrateKey] = useState(0)
   const [installEvt, setInstallEvt] = useState(null)
   const [installHelp, setInstallHelp] = useState(false)
-  const [installSeen, setInstallSeen] = useLocalStorage('wird-install-seen', false)
   const isStandalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true)
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && typeof document !== 'undefined' && 'ontouchend' in document)
@@ -480,7 +479,6 @@ export default function App() {
   }, [])
   // التثبيت: إن سمح المتصفح نثبّت مباشرة، وإلا نعرض خطوات التثبيت حسب الجهاز.
   const installApp = async () => {
-    setInstallSeen(true)
     if (installEvt) { installEvt.prompt(); try { const c = await installEvt.userChoice; if (c?.outcome === 'accepted') showToast('تم تثبيت وِرد على جهازك 🌙') } catch { /* ignore */ } setInstallEvt(null); return }
     setInstallHelp(true)
   }
@@ -735,12 +733,6 @@ export default function App() {
       <footer className="footer"><div className="footer-brand"><Logo size={22}/> وِرد</div><p>اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا.</p><small>النص القرآني والتفسير الميسر من خدمة AlQuran Cloud، والتلاوات وتوقيت الآيات من MP3Quran. تأكد دائمًا من مراجعة الحفظ على مصحف موثوق.</small></footer>
     </main>
     <div className={toast ? 'toast show' : 'toast'} role="status" aria-live="polite">{toast}</div>
-    {!isStandalone && !installSeen && !installHelp && <div className="install-card" role="dialog" aria-label="تثبيت التطبيق">
-      <Logo size={34}/>
-      <div><b>ثبّت وِرد على جوالك</b><small>يفتح كتطبيق من الشاشة الرئيسية، ويعمل حتى بدون إنترنت.</small></div>
-      <button className="primary-button" onClick={installApp}>ثبّت الآن</button>
-      <button className="install-close" onClick={() => setInstallSeen(true)} aria-label="ليس الآن">✕</button>
-    </div>}
     {installHelp && <div className="install-modal" onClick={() => setInstallHelp(false)}>
       <div className="install-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-label="خطوات التثبيت">
         <button className="install-close" onClick={() => setInstallHelp(false)} aria-label="إغلاق">✕</button>

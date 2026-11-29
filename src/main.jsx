@@ -7,7 +7,7 @@ import './styles/player.css'
 import './styles/responsive.css'
 import './styles/theme.css'
 import './styles/features.css'
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /><Analytics /></React.StrictMode>)
 
