@@ -4,8 +4,10 @@
 
 /* ---------- سماء النجوم ---------- */
 .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.app>*:not(.sky):not(.celebrate):not(.toast){position:relative;z-index:1}
-.app>.topbar{position:sticky;z-index:20}
+.app>*:not(.sky):not(.celebrate):not(.toast):not(.topbar){position:relative;z-index:1}
+/* شريط القائمة ثابت أعلى الشاشة دائمًا وفوق كل المحتوى */
+.app>.topbar{position:sticky;top:0;z-index:45}
+.app .main-nav.open{z-index:46;background:var(--surface);box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .star{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:twinkle 4s ease-in-out infinite}
 .star.gold{background:#F3DDA2;box-shadow:0 0 6px rgba(243,221,162,.8)}
 @keyframes twinkle{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.9;transform:scale(1.2)}}
@@ -522,3 +524,9 @@
 @media(max-width:700px){.mz-settings .settings-panel.always-visible{grid-template-columns:1fr 1fr}}
 .backup-actions{flex-wrap:wrap}
 .backup-actions .saved-btn{white-space:nowrap}
+@media(max-width:700px){
+  .pager-bar{flex-wrap:wrap;gap:8px}
+  .pager-bar .pg-mid{order:-1;flex-basis:100%}
+  .pager-bar .pg-btn{flex:1;justify-content:center;min-width:0}
+  .pg-now b{font-size:14px}
+}
